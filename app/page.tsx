@@ -81,12 +81,11 @@ export default function Page() {
                 <div className="event-venues">
                   {event.venues.map(side => {
                     const venue = wedding.venues[side];
-                    const map = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(venue.address)}`;
                     return (
                       <div key={side} className="event-venue" data-reveal={side === 'groom' ? 'left' : 'right'}>
                         <p className="font-semibold">{venue.title}</p>
                         <p className="mt-1">{venue.address}</p>
-                        <a href={map} target="_blank" rel="noreferrer" className="button-secondary event-map">
+                        <a href={venue.mapUrl} target="_blank" rel="noreferrer" className="button-secondary event-map">
                           Xem bản đồ <span className="ml-1" aria-hidden="true">↗</span>
                           <span className="sr-only"> {venue.title.toLowerCase()}</span>
                         </a>

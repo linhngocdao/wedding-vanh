@@ -5,8 +5,16 @@ export const wedding = {
   bride: 'Thu Hiền',
   date: { year: 2027, month: 1, day: 17 },
   venues: {
-    groom: { title: 'Tư gia nhà trai', address: 'Số nhà 15, thôn Thái Hoà, xã Hoà Xá, thành phố Hà Nội' },
-    bride: { title: 'Tư gia nhà gái', address: 'Số nhà 10 ngõ 3, xóm Chùa, thôn Phí Trạch, xã Vân Đình, thành phố Hà Nội' },
+    groom: {
+      title: 'Tư gia nhà trai',
+      address: 'Số nhà 15, thôn Thái Hoà, xã Hoà Xá, thành phố Hà Nội',
+      mapUrl: 'https://maps.app.goo.gl/qvDMmnzeXG3KXFiF8',
+    },
+    bride: {
+      title: 'Tư gia nhà gái',
+      address: 'Số nhà 10 ngõ 3, xóm Chùa, thôn Phí Trạch, xã Vân Đình, thành phố Hà Nội',
+      mapUrl: 'https://maps.app.goo.gl/tdETEvwtu5UhVCax8',
+    },
   },
   families: [
     { title: 'Nhà trai', parents: ['Ông Nghiêm Xuân Hạnh', 'Bà Nguyễn Thị Quyên'] },
