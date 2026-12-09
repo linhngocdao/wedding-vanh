@@ -1,0 +1,9 @@
+[build]
+  command = "npm run build -- --webpack"
+  # OpenNext detects Next.js and deploys its Route Handlers as Netlify Functions.
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+# Set MONGODB_URI and optional MONGODB_DB in the Netlify UI with Functions scope.
