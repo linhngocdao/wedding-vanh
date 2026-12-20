@@ -6,11 +6,12 @@ import Lightbox from 'yet-another-react-lightbox';
 import Zoom from 'yet-another-react-lightbox/plugins/zoom';
 import 'yet-another-react-lightbox/styles.css';
 import { formattedDate, giftAccounts, isoDate, photos, wedding, weddingCeremonyTime } from '../wedding';
+import { FallingPetals, PetalBurst } from './falling-petals';
 import { Photo } from './photo';
 
 type Wish = { id: string; name: string; message: string };
 type Response = { id?: string; name: string; relation: string; attendance: 'yes' | 'no'; guests: number };
-type Panel = 'gift' | 'wishes' | 'wish-thanks' | 'guests';
+type Panel = 'gift' | 'wishes' | 'all-wishes' | 'wish-thanks' | 'guests';
 
 const albumSlides = photos.gallery.map((file, index) => ({
   src: `/assets/${file}`,
@@ -41,6 +42,8 @@ export function WeddingExperience({ children }: { children: ReactNode }) {
   const [panel, setPanel] = useState<Panel>('gift');
   const [giftSide, setGiftSide] = useState(0);
   const [wishes, setWishes] = useState<Wish[]>([]);
+  const [allWishes, setAllWishes] = useState<Wish[]>([]);
+  const [loadingAllWishes, setLoadingAllWishes] = useState(false);
   const [showWishTicker, setShowWishTicker] = useState(true);
   const [latestSentId, setLatestSentId] = useState<string>();
   const [sendingWish, setSendingWish] = useState(false);
@@ -70,19 +73,25 @@ export function WeddingExperience({ children }: { children: ReactNode }) {
 
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
-        if (!entry.isIntersecting || entry.intersectionRatio < .12) continue;
+        if (!entry.isIntersecting) continue;
         entry.target.classList.replace('section-awaiting-reveal', 'section-revealed');
         observer.unobserve(entry.target);
       }
-    }, { threshold: .12, rootMargin: '0px 0px -24px 0px' });
+    }, { threshold: .06, rootMargin: '0px 0px -36px 0px' });
 
     revealItems.forEach(item => {
       if (item.getBoundingClientRect().bottom <= 0) return;
       item.classList.add('section-awaiting-reveal');
-      observer.observe(item);
+    });
+
+    const frame = window.requestAnimationFrame(() => {
+      revealItems.forEach(item => {
+        if (item.classList.contains('section-awaiting-reveal')) observer.observe(item);
+      });
     });
 
     return () => {
+      window.cancelAnimationFrame(frame);
       observer.disconnect();
       revealItems.forEach(item => item.classList.remove('section-awaiting-reveal', 'section-revealed'));
     };
@@ -124,6 +133,23 @@ export function WeddingExperience({ children }: { children: ReactNode }) {
       setMusicStatus('');
     } catch {
       setMusicStatus('Nhạc chưa phát được. Bạn có thể thử lại bằng nút Nhạc.');
+    }
+  }
+
+  async function openAllWishes() {
+    setPanelStatus('');
+    setPanel('all-wishes');
+    setLoadingAllWishes(true);
+    try {
+      const response = await fetch('/api/wishes?all=1', { cache: 'no-store' });
+      if (!response.ok) throw new Error();
+      const loaded: Wish[] = await response.json();
+      setAllWishes(loaded);
+    } catch {
+      setAllWishes(wishes);
+      setPanelStatus('Chưa tải được đầy đủ lời chúc, đang hiển thị các lời chúc gần đây.');
+    } finally {
+      setLoadingAllWishes(false);
     }
   }
 
@@ -191,17 +217,26 @@ export function WeddingExperience({ children }: { children: ReactNode }) {
   const title = {
     gift: 'Hộp mừng cưới',
     wishes: 'Sổ lời chúc',
+    'all-wishes': 'Tất cả lời chúc',
     'wish-thanks': 'Cảm ơn bạn!',
     guests: 'Xác nhận của bạn',
   }[panel];
 
   return (
     <main className="invitation mx-auto max-w-[540px] overflow-x-clip bg-[#fafaf4]">
+      {opened && <>
+        <FallingPetals />
+        <PetalBurst />
+      </>}
       <div className="opening-stage" data-opened={opened}>
         <div className="opening-light" aria-hidden="true" />
         <div className="opening-curtains" aria-hidden="true">
-          <div className="curtain curtain-left"><span>囍</span></div>
-          <div className="curtain curtain-right"><span>囍</span></div>
+          <div className="curtain curtain-left">
+            <img className="curtain-art" src="/assets/Cửa xanh hoa ly góc trái.png" alt="" />
+          </div>
+          <div className="curtain curtain-right">
+            <img className="curtain-art" src="/assets/Cánh cửa xanh hoa ly.png" alt="" />
+          </div>
         </div>
         <button
           type="button"
@@ -212,7 +247,7 @@ export function WeddingExperience({ children }: { children: ReactNode }) {
             void playMusic();
           }}
         >
-          <span className="opening-seal" aria-hidden="true">囍</span>
+          <img className="opening-seal" src="/assets/Ấn cưới song hỷ đỏ son.png" alt="" />
           <span className="opening-label">Mở thiệp <span aria-hidden="true">›</span></span>
         </button>
       </div>
@@ -367,7 +402,31 @@ export function WeddingExperience({ children }: { children: ReactNode }) {
                 </button>
               </form>
               <p className="mt-3 text-sm text-[#4c5944]">Tên và lời chúc sẽ hiển thị trên thiệp.</p>
+              <button type="button" className="button-secondary mt-3 w-full" onClick={() => void openAllWishes()}>
+                Xem tất cả lời chúc{wishes.length > 0 ? ` (${wishes.length})` : ''}
+              </button>
             </>
+          )}
+          {panel === 'all-wishes' && (
+            <div className="space-y-3">
+              {loadingAllWishes ? (
+                <p className="py-6 text-center text-sm text-[#4c5944]">Đang tải lời chúc…</p>
+              ) : allWishes.length > 0 ? (
+                <ul className="max-h-[52svh] space-y-2.5 overflow-y-auto pr-1">
+                  {allWishes.map(wish => (
+                    <li key={wish.id} className="break-words rounded-xl border border-[#d6dfd0] bg-[#f4f7f0] p-3.5">
+                      <strong className="block text-[#32492b]">{wish.name}</strong>
+                      <p className="mt-1 text-sm leading-relaxed text-[#293324]">{wish.message}</p>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="py-4 text-center text-sm text-[#4c5944]">Chưa có lời chúc nào. Hãy là người đầu tiên gửi lời chúc nhé!</p>
+              )}
+              <button type="button" className="button-secondary w-full" onClick={() => { setPanelStatus(''); setPanel('wishes'); }}>
+                ← Quay lại gửi lời chúc
+              </button>
+            </div>
           )}
           {panel === 'wish-thanks' && (
             <div className="wish-thanks">

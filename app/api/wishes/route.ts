@@ -9,9 +9,10 @@ function getWishes() {
   return weddingDatabase().collection<WishDocument>('wishes');
 }
 
-export async function GET() {
+export async function GET(request: Request) {
   try {
-    const documents = await getWishes().find({}).sort({ _id: -1 }).limit(20).toArray();
+    const showAll = new URL(request.url).searchParams.get('all') === '1';
+    const documents = await getWishes().find({}).sort({ _id: -1 }).limit(showAll ? 500 : 20).toArray();
     const wishes = documents.map(({ _id, name, message }) => ({ id: _id.toHexString(), name, message }));
     return Response.json(wishes, { headers: { 'Cache-Control': 'no-store' } });
   } catch (error) {
