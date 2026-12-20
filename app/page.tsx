@@ -102,7 +102,7 @@ export default function Page() {
           <p data-reveal="down" className="eyebrow">Trân trọng báo tin lễ thành hôn</p>
           <p data-reveal="up" className="script mt-2 text-[clamp(2.25rem,10vw,3.7rem)] text-[#3d5735]">{wedding.groom} &amp; {wedding.bride}</p>
           <div data-reveal="up" className="photo-frame mt-6">
-            <Photo file={photos.families} alt="Cô dâu và chú rể khiêu vũ giữa hoa cưới" className="aspect-[4/3]" />
+            <Photo file={photos.families} alt="Cô dâu và chú rể giữa hoa cưới trắng" className="aspect-[2/3]" />
           </div>
         </div>
       </div>

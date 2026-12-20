@@ -37,7 +37,7 @@ export const formattedDate = `${wedding.date.day} tháng ${wedding.date.month} n
 
 export const photos = {
   cover: '1-4-20261104125657-lvvmi.jpg',
-  families: '1-1-20261104125657-bpbhw.jpg',
+  families: 'couple-standing.jpg',
   portraits: [
     { file: '1-6-20261104125657-xn68j.jpg', alt: 'Cô dâu cầm hoa cưới' },
     { file: '1-3-20261104125657-0sifl.jpg', alt: 'Cô dâu và chú rể chụp ảnh cưới' },
