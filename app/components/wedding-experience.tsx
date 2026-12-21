@@ -7,7 +7,7 @@ import Zoom from 'yet-another-react-lightbox/plugins/zoom';
 import 'yet-another-react-lightbox/styles.css';
 import { formattedDate, giftAccounts, isoDate, photos, wedding, weddingCeremonyTime } from '../wedding';
 import { FallingPetals, PetalBurst } from './falling-petals';
-import { Photo } from './photo';
+import { Photo, warmPhotosAfterLoad } from './photo';
 
 type Wish = { id: string; name: string; message: string };
 type Response = { id?: string; name: string; relation: string; attendance: 'yes' | 'no'; guests: number };
@@ -34,6 +34,29 @@ function formText(form: FormData, name: string) {
   return String(form.get(name) ?? '').trim();
 }
 
+// Opens the doors without React: runs straight from the HTML on old iPhones (iOS 12 on an iPhone 6 can't run
+// this site's JavaScript) and when a guest taps before React has loaded on a slow network. Plain ES5 on purpose.
+// Once React is running it sets __weddingHydrated and takes over; a tap it missed is picked up via
+// __weddingOpenRequested.
+const OPEN_DOORS_FALLBACK = `(function () {
+  var stage = document.querySelector('.opening-stage');
+  var content = document.querySelector('[data-invitation-open]');
+  if (!stage || !content) return;
+  function open() {
+    if (window.__weddingHydrated || stage.getAttribute('data-opened') === 'true') return;
+    window.__weddingOpenRequested = true;
+    stage.setAttribute('data-opened', 'true');
+    content.setAttribute('data-invitation-open', 'true');
+    content.removeAttribute('inert');
+  }
+  stage.querySelector('.opening-button').addEventListener('click', open);
+  setTimeout(open, 6000);
+})();`;
+
+declare global {
+  interface Window { __weddingHydrated?: boolean; __weddingOpenRequested?: boolean }
+}
+
 export function WeddingExperience({ children }: { children: ReactNode }) {
   const [albumIndex, setAlbumIndex] = useState<number | null>(null);
   const [opened, setOpened] = useState(false);
@@ -55,6 +78,11 @@ export function WeddingExperience({ children }: { children: ReactNode }) {
   const trigger = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
+    window.__weddingHydrated = true;
+    if (window.__weddingOpenRequested) setOpened(true);
+  }, []);
+
+  useEffect(() => {
     if (opened) {
       document.getElementById('couple-title')?.focus({ preventScroll: true });
       return;
@@ -63,6 +91,8 @@ export function WeddingExperience({ children }: { children: ReactNode }) {
     const autoOpen = window.setTimeout(() => setOpened(true), 5000);
     return () => window.clearTimeout(autoOpen);
   }, [opened]);
+
+  useEffect(warmPhotosAfterLoad, []);
 
   // Once the doors have opened, glide down the invitation on its own; any touch, wheel or key hands control back.
   useEffect(() => {
@@ -287,6 +317,7 @@ export function WeddingExperience({ children }: { children: ReactNode }) {
         </button>
       </div>
       <div ref={content} data-invitation-open={opened} inert={!opened}>
+        <script dangerouslySetInnerHTML={{ __html: OPEN_DOORS_FALLBACK }} />
         {children}
 
         <Attendance onView={() => showPanel('guests')} />

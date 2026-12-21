@@ -1,13 +1,23 @@
 import { WeddingCountdown } from './components/wedding-countdown';
-import { Photo } from './components/photo';
+import { preload } from 'react-dom';
+import { Photo, photoSources } from './components/photo';
 import { WeddingExperience } from './components/wedding-experience';
 import { formattedDate, isoDate, photos, wedding, weddingDate } from './wedding';
 
 export default function Page() {
+  // Announced in <head> so the browser fetches what is on screen first (doors, seal, cover photo)
+  // before it has parsed the rest of the page.
+  for (const door of ['curtain-door-left.webp', 'curtain-door.webp', 'opening-seal.webp']) {
+    preload(`/assets/${door}`, { as: 'image', fetchPriority: 'high' });
+  }
+  const cover = photoSources(photos.cover);
+  // Normal priority: the cover sits behind the closed doors, so the doors and seal download first.
+  preload(cover.src, { as: 'image', imageSrcSet: cover.srcSet, imageSizes: cover.sizes });
+
   return (
     <WeddingExperience>
       <section className="wedding-cover" aria-labelledby="couple-title">
-        <Photo file={photos.cover} alt="Cô dâu và chú rể trong trang phục cưới" className="cover-photo absolute inset-0" eager />
+        <Photo file={photos.cover} alt="Cô dâu và chú rể trong trang phục cưới" className="cover-photo absolute inset-0" priority />
         <div className="cover-sparkles" aria-hidden="true"><span>✦</span><span>✦</span><span>✦</span></div>
         <div className="cover-details">
           <p className="eyebrow">Save the date</p>
