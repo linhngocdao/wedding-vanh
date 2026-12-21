@@ -36,8 +36,8 @@ export const isoDate = weddingDate(wedding.date.day);
 export const formattedDate = `${wedding.date.day} tháng ${wedding.date.month} năm ${wedding.date.year}`;
 
 export const photos = {
-  cover: 'cover-couple.jpg',
-  families: 'couple-standing.jpg',
+  cover: 'cover-couple-{w}.webp',
+  families: 'couple-standing-{w}.webp',
   portraits: [
     { file: '1-6-20261104125657-xn68j.jpg', alt: 'Cô dâu cầm hoa cưới' },
     { file: '1-3-20261104125657-0sifl.jpg', alt: 'Cô dâu và chú rể chụp ảnh cưới' },

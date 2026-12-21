@@ -64,6 +64,41 @@ export function WeddingExperience({ children }: { children: ReactNode }) {
     return () => window.clearTimeout(autoOpen);
   }, [opened]);
 
+  // Once the doors have opened, glide down the invitation on its own; any touch, wheel or key hands control back.
+  useEffect(() => {
+    if (!opened || !window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+
+    const PIXELS_PER_SECOND = 42;
+    const START_DELAY_MS = 3200; // doors + cover text animations finish first
+    let frame = 0;
+    let position = 0;
+    let last = 0;
+
+    const step = (now: number) => {
+      if (last) {
+        position += (now - last) / 1000 * PIXELS_PER_SECOND;
+        window.scrollTo({ top: position, behavior: 'instant' });
+      }
+      last = now;
+      const bottom = document.documentElement.scrollHeight - window.innerHeight;
+      if (position < bottom) frame = window.requestAnimationFrame(step);
+    };
+
+    const start = window.setTimeout(() => {
+      position = window.scrollY;
+      frame = window.requestAnimationFrame(step);
+    }, START_DELAY_MS);
+
+    const stopEvents = ['wheel', 'touchstart', 'pointerdown', 'keydown'] as const;
+    const stop = () => {
+      window.clearTimeout(start);
+      window.cancelAnimationFrame(frame);
+      stopEvents.forEach(type => window.removeEventListener(type, stop));
+    };
+    stopEvents.forEach(type => window.addEventListener(type, stop, { passive: true }));
+    return stop;
+  }, [opened]);
+
   useEffect(() => {
     const invitation = content.current;
     if (!opened || !invitation || !('IntersectionObserver' in window)
@@ -232,10 +267,10 @@ export function WeddingExperience({ children }: { children: ReactNode }) {
         <div className="opening-light" aria-hidden="true" />
         <div className="opening-curtains" aria-hidden="true">
           <div className="curtain curtain-left">
-            <img className="curtain-art" src="/assets/Cửa xanh hoa ly góc trái.png" alt="" />
+            <img className="curtain-art" src="/assets/curtain-door-left.webp" decoding="async" fetchPriority="high" alt="" />
           </div>
           <div className="curtain curtain-right">
-            <img className="curtain-art" src="/assets/Cánh cửa xanh hoa ly.png" alt="" />
+            <img className="curtain-art" src="/assets/curtain-door.webp" decoding="async" fetchPriority="high" alt="" />
           </div>
         </div>
         <button
@@ -247,7 +282,7 @@ export function WeddingExperience({ children }: { children: ReactNode }) {
             void playMusic();
           }}
         >
-          <img className="opening-seal" src="/assets/Ấn cưới song hỷ đỏ son.png" alt="" />
+          <img className="opening-seal" src="/assets/opening-seal.webp" decoding="async" alt="" />
           <span className="opening-label">Mở thiệp <span aria-hidden="true">›</span></span>
         </button>
       </div>

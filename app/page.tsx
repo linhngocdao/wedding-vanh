@@ -13,10 +13,12 @@ export default function Page() {
           <p className="eyebrow">Save the date</p>
           <h1 id="couple-title" aria-label={`${wedding.groom} và ${wedding.bride}`} tabIndex={-1} className="cover-names script">
             <span className="cover-groom">{wedding.groom}</span>
-            <span className="cover-heart" aria-hidden="true">♡</span>
+            <span className="cover-heart" aria-hidden="true">&amp;</span>
             <span className="cover-bride">{wedding.bride}</span>
           </h1>
-          <time dateTime={isoDate}>{formattedDate}</time>
+          <time dateTime={isoDate} aria-label={formattedDate} className="cover-date">
+            {String(wedding.date.day).padStart(2, '0')}<span className="cover-date-dot" aria-hidden="true">·</span>{String(wedding.date.month).padStart(2, '0')}<span className="cover-date-dot" aria-hidden="true">·</span>{wedding.date.year}
+          </time>
           <a href="#gia-dinh" className="cover-link">Xem thiệp <span aria-hidden="true">↓</span></a>
         </div>
       </section>

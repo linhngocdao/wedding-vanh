@@ -67,7 +67,8 @@ body {
 .wedding-cover::after {
   position: absolute;
   inset: 0;
-  background: linear-gradient(0deg, #3d5735 0%, #344d30d6 24%, #253d2455 47%, transparent 69%);
+  /* Kept low, under the text only: a green veil higher up tints the white dress and skin yellow-olive. */
+  background: linear-gradient(0deg, #3d5735 0%, #3a5433f0 16%, #2f472ca8 30%, #2f472c2e 42%, transparent 50%);
   content: '';
 }
 
@@ -81,7 +82,7 @@ body {
 .wedding-cover::before {
   inset: 0 0 auto auto;
   z-index: 1;
-  width: min(65%, 21rem);
+  width: min(46%, 15rem);
   aspect-ratio: 1.5;
 }
 
@@ -183,21 +184,67 @@ body {
   text-align: center;
 }
 
-.cover-details .eyebrow { color: #f0f2d1; font-size: 1rem; }
+.cover-details .eyebrow {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .85rem;
+  color: #f3e6bd;
+  font-size: .9rem;
+  letter-spacing: .34em;
+  text-shadow: 0 1px 8px #15241699;
+}
+.cover-details .eyebrow::before, .cover-details .eyebrow::after {
+  width: 2.25rem;
+  height: 1px;
+  content: '';
+}
+.cover-details .eyebrow::before { background: linear-gradient(90deg, transparent, #e9d49b); }
+.cover-details .eyebrow::after { background: linear-gradient(270deg, transparent, #e9d49b); }
 .cover-names {
   display: grid;
-  max-width: 23rem;
-  margin: .65rem auto .95rem;
-  font-size: clamp(3.2rem, 12.5vw, 5rem);
-  line-height: .98;
-  text-shadow: 0 3px 16px #15241699;
+  width: min(100%, 22rem);
+  margin: .7rem auto 1rem;
+  font-size: clamp(3.3rem, 13vw, 5rem);
+  color: #fffaf0;
+  line-height: 1;
+  /* The script font ships one weight; a hairline same-colour stroke adds a little body without looking heavy. */
+  -webkit-text-stroke: .012em currentColor;
+  text-shadow: 0 1px 2px #1524168c, 0 4px 20px #152416b3;
 }
-.cover-groom { justify-self: start; rotate: -11deg; }
-.cover-bride { justify-self: end; rotate: -11deg; }
-.cover-heart { justify-self: center; color: #f0f2d1; font: .64em/1 Georgia, serif; rotate: -11deg; }
+/* Staggered like the original layout, but upright. */
+.cover-groom { justify-self: start; }
+.cover-bride { justify-self: end; }
+.cover-heart {
+  justify-self: center;
+  margin-block: -.12em -.18em;
+  color: #e9d49b;
+  font-size: .72em;
+  -webkit-text-stroke: 0;
+}
 .cover-details h1:focus { outline: none; }
-.cover-details time { display: block; font-family: Georgia, serif; font-size: clamp(1.125rem, 4.7vw, 1.4rem); letter-spacing: .1em; }
-.cover-link { display: flex; justify-content: center; align-items: center; gap: .5rem; min-height: 44px; width: fit-content; margin: .55rem auto 0; font-size: 1.0625rem; }
+.cover-date {
+  display: block;
+  color: #fffaf0;
+  font-family: Wedding Serif, Georgia, serif;
+  font-size: clamp(1.15rem, 4.8vw, 1.4rem);
+  letter-spacing: .14em;
+  font-variant-numeric: lining-nums;
+  text-shadow: 0 1px 8px #15241680;
+}
+.cover-date-dot { margin-inline: .35em; color: #e9d49b; }
+.cover-link {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  width: fit-content;
+  margin: .6rem auto 0;
+  color: #f3e6bd;
+  font-size: .95rem;
+  letter-spacing: .1em;
+}
 
 .opening-stage {
   --door-duration: 1350ms;
@@ -222,7 +269,6 @@ body {
   width: 50%;
   overflow: hidden;
   background: #304528;
-  box-shadow: inset 0 0 0 1px #b5c1a2a1;
   backface-visibility: hidden;
   transition: transform var(--door-duration) cubic-bezier(.45, 0, .25, 1);
 }
@@ -235,8 +281,12 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(1.1);
+  /* Keep each door's outer edge (frame + lilies) in view; the seam side crops on narrow screens. */
+  object-position: right center;
 }
+/* The left door art (curtain-door-left.webp) is the right door turned 180°, relit to mirror the right
+   door's shading: lilies sit diagonally and both doors meet at the seam in the same colour. */
+.curtain-left .curtain-art { object-position: left center; }
 
 .opening-light {
   background: radial-gradient(ellipse at 50% 50%, #fff1c2, #ffd19d42 47%, transparent 73%);
@@ -1268,8 +1318,9 @@ html:has(.wedding-dialog[open]) { overflow: hidden; }
 }
 
 @keyframes crystal-glint {
-  from { opacity: .68; filter: brightness(.96); }
-  to { opacity: 1; filter: brightness(1.13); }
+  /* Opacity only: animating filter repaints every frame and stutters on low-end phones. */
+  from { opacity: .64; }
+  to { opacity: 1; }
 }
 
 @keyframes petal-burst-out {

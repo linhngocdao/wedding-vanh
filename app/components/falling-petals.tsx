@@ -18,21 +18,18 @@ const PETALS = [
   { left: '97%', size: 13, duration: '34s', delay: '-16s', sway: '-14px', tilt: '-20deg', shape: 1, tone: 'peach' },
 ] as const;
 
+// Every other petal only, so the fall stays light and sparse over the photos.
 const FALLING_ITEMS = [
-  ...PETALS.map((item) => ({ ...item, kind: 'petal' as const })),
+  ...PETALS.filter((_, index) => index % 2 === 0).map((item) => ({ ...item, kind: 'petal' as const })),
   { left: '15%', size: 19, duration: '38s', delay: '-5s', sway: '-16px', tilt: '-16deg', shape: 0, tone: 'rose', kind: 'heart' as const },
-  { left: '39%', size: 17, duration: '36s', delay: '-16s', sway: '17px', tilt: '14deg', shape: 0, tone: 'blush', kind: 'heart' as const },
   { left: '63%', size: 21, duration: '42s', delay: '-9s', sway: '-18px', tilt: '-13deg', shape: 0, tone: 'deepRose', kind: 'heart' as const },
-  { left: '91%', size: 17, duration: '34s', delay: '-12s', sway: '15px', tilt: '17deg', shape: 0, tone: 'peach', kind: 'heart' as const },
-  { left: '31%', size: 20, duration: '39s', delay: '-20s', sway: '15px', tilt: '18deg', shape: 0, tone: 'blush', kind: 'snowflake' as const },
   { left: '72%', size: 16, duration: '35s', delay: '-7s', sway: '-13px', tilt: '-20deg', shape: 0, tone: 'rose', kind: 'snowflake' as const },
-  { left: '96%', size: 22, duration: '43s', delay: '-27s', sway: '17px', tilt: '16deg', shape: 0, tone: 'peach', kind: 'snowflake' as const },
 ] as const;
 
 const ITEM_IMAGES = {
-  petal: '/assets/Cánh hoa đào hồng phấn.png',
-  heart: '/assets/Trái tim cánh hoa đào hồng pastel.png',
-  snowflake: '/assets/Bông tuyết pha lê lấp lánh.png',
+  petal: '/assets/petal.webp',
+  heart: '/assets/petal-heart.webp',
+  snowflake: '/assets/petal-snowflake.webp',
 } as const;
 
 export function FallingPetals() {
