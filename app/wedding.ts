@@ -37,19 +37,21 @@ export const formattedDate = `${wedding.date.day} tháng ${wedding.date.month} n
 
 export const photos = {
   cover: 'cover-couple-{w}.webp',
-  families: 'couple-standing-{w}.webp',
+  families: 'couple-dark-{w}.webp',
   portraits: [
-    { file: '1-6-20261104125657-xn68j.jpg', alt: 'Cô dâu cầm hoa cưới' },
-    { file: '1-3-20261104125657-0sifl.jpg', alt: 'Cô dâu và chú rể chụp ảnh cưới' },
-    { file: '1-5-20261104125657-eep7l.jpg', alt: 'Chú rể trong bộ vest trắng' },
+    { file: 'bride-portrait-{w}.webp', alt: 'Cô dâu cầm hoa cưới' },
+    { file: 'couple-gaze-{w}.webp', alt: 'Cô dâu và chú rể nhìn nhau' },
+    { file: 'groom-portrait-{w}.webp', alt: 'Chú rể trong bộ vest trắng' },
   ],
   gallery: [
-    '1-9-20261104125657-0wzyd.jpg',
-    '1-7-20261104125657-dtyr_.jpg',
-    '1-2-20261104125657-aivsi.jpg',
-    '1-10-20261104125657-wigs0.jpg',
-    '1-1-20261104122640-kppnt.jpg',
-    '1-16-20261104122644-d6lnp.jpg',
+    'couple-hands-{w}.webp',
+    'couple-rings-{w}.webp',
+    'couple-proposal-{w}.webp',
+    'couple-gaze-{w}.webp',
+    'bride-portrait-{w}.webp',
+    'groom-portrait-{w}.webp',
+    'couple-dark-{w}.webp',
+    'couple-flowers-{w}.webp',
   ],
 } as const;
 

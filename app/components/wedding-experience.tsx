@@ -7,14 +7,14 @@ import Zoom from 'yet-another-react-lightbox/plugins/zoom';
 import 'yet-another-react-lightbox/styles.css';
 import { formattedDate, giftAccounts, isoDate, photos, wedding, weddingCeremonyTime } from '../wedding';
 import { FallingPetals, PetalBurst } from './falling-petals';
-import { Photo, warmPhotosAfterLoad } from './photo';
+import { Photo, photoSources, warmPhotosAfterLoad } from './photo';
 
 type Wish = { id: string; name: string; message: string };
 type Response = { id?: string; name: string; relation: string; attendance: 'yes' | 'no'; guests: number };
 type Panel = 'gift' | 'wishes' | 'all-wishes' | 'wish-thanks' | 'guests';
 
 const albumSlides = photos.gallery.map((file, index) => ({
-  src: `/assets/${file}`,
+  src: photoSources(file).src,
   alt: `Ảnh cưới ${index + 1}`,
 }));
 
