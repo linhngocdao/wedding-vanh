@@ -8,11 +8,11 @@ export default function Page() {
   // Announced in <head> so the browser fetches what is on screen first (doors, seal, cover photo)
   // before it has parsed the rest of the page.
   for (const door of ['curtain-door-left.webp', 'curtain-door.webp', 'opening-seal.webp']) {
-    preload(`/assets/${door}`, { as: 'image', fetchPriority: 'high' });
+    preload(`/assets/${door}`, { as: 'image', type: 'image/webp', fetchPriority: 'high' });
   }
   const cover = photoSources(photos.cover);
   // Normal priority: the cover sits behind the closed doors, so the doors and seal download first.
-  preload(cover.src, { as: 'image', imageSrcSet: cover.srcSet, imageSizes: cover.sizes });
+  preload(cover.src, { as: 'image', type: 'image/webp', imageSrcSet: cover.srcSet, imageSizes: cover.sizes });
 
   return (
     <WeddingExperience>
@@ -98,7 +98,7 @@ export default function Page() {
                         <p className="font-semibold">{venue.title}</p>
                         <p className="mt-1">{venue.address}</p>
                         <a href={venue.mapUrl} target="_blank" rel="noreferrer" className="button-secondary event-map">
-                          Xem bản đồ <span className="ml-1" aria-hidden="true">↗</span>
+                          Xem bản đồ <span className="ml-1" aria-hidden="true">↗︎</span>
                           <span className="sr-only"> {venue.title.toLowerCase()}</span>
                         </a>
                       </div>
@@ -145,7 +145,7 @@ function WeddingCalendar() {
             <tr key={week}>{cells.slice(week * 7, week * 7 + 7).map((date, column) => (
               <td key={column} className="h-10">
                 {date === day
-                  ? <time data-reveal="up" dateTime={isoDate} aria-label={`Ngày cưới ${formattedDate}`} className="calendar-wedding-day"><span aria-hidden="true">♥</span>{date}</time>
+                  ? <time data-reveal="up" dateTime={isoDate} aria-label={`Ngày cưới ${formattedDate}`} className="calendar-wedding-day"><span aria-hidden="true">♥︎</span>{date}</time>
                   : date}
               </td>
             ))}</tr>

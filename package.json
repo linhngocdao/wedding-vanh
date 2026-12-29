@@ -3,11 +3,12 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
     "start": "next start"
   },
   "dependencies": {
+    "dialog-polyfill": "^0.5.6",
     "mongodb": "^7.5.0",
     "next": "16.4.6",
     "react": "19.3.1",
@@ -20,7 +21,16 @@
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "postcss": "8.5.33",
+    "postcss-preset-env": "^11.6.3",
     "tailwindcss": "4.3.5",
     "typescript": "7.0.2"
-  }
+  },
+  "browserslist": [
+    "chrome >= 64",
+    "edge >= 79",
+    "firefox >= 67",
+    "safari >= 12",
+    "ios_saf >= 12",
+    "samsung >= 9"
+  ]
 }

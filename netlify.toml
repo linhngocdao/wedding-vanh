@@ -1,5 +1,5 @@
 [build]
-  command = "npm run build -- --webpack"
+  command = "npm run build"
   # OpenNext detects Next.js and deploys its Route Handlers as Netlify Functions.
   publish = ".next"
 

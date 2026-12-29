@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 import { useEffect, useState } from 'react';
+import { WebpImage } from './photo';
 
 const PETALS = [
   { left: '4%', size: 15, duration: '34s', delay: '-3s', sway: '18px', tilt: '24deg', shape: 0, tone: 'rose' },
@@ -60,7 +61,7 @@ export function FallingPetals() {
               '--petal-tilt': `${tilt}deg`,
             } as CSSProperties}
           >
-            <img className="falling-petal-image" src={ITEM_IMAGES[petal.kind]} alt="" draggable="false" />
+            <WebpImage className="falling-petal-image" src={ITEM_IMAGES[petal.kind]} alt="" draggable="false" />
           </span>
         );
       })}
@@ -109,7 +110,7 @@ export function PetalBurst() {
               '--burst-duration': `${1.8 + seed(6) * 0.9}s`,
             } as CSSProperties}
           >
-            <img src={ITEM_IMAGES.petal} alt="" draggable="false" />
+            <WebpImage src={ITEM_IMAGES.petal} alt="" draggable="false" />
           </span>
         );
       })}

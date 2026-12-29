@@ -7,7 +7,7 @@ import Zoom from 'yet-another-react-lightbox/plugins/zoom';
 import 'yet-another-react-lightbox/styles.css';
 import { formattedDate, giftAccounts, isoDate, photos, wedding, weddingCeremonyTime } from '../wedding';
 import { FallingPetals, PetalBurst } from './falling-petals';
-import { Photo, photoSources, warmPhotosAfterLoad } from './photo';
+import { Photo, photoSources, warmPhotosAfterLoad, WebpImage, webpFallback } from './photo';
 
 type Wish = { id: string; name: string; message: string };
 type Response = { id?: string; name: string; relation: string; attendance: 'yes' | 'no'; guests: number };
@@ -17,6 +17,7 @@ const albumSlides = photos.gallery.map((file, index) => ({
   src: photoSources(file).src,
   alt: `Ảnh cưới ${index + 1}`,
 }));
+const legacyAlbumSlides = albumSlides.map(slide => ({ ...slide, src: webpFallback(slide.src) }));
 
 const keys = { responses: 'wedding-responses' } as const;
 const field = 'mt-1 min-h-12 w-full rounded-xl border border-[#c9d1bf] bg-[#fcfdf9] px-3 py-2 text-base text-[#293324]';
@@ -94,6 +95,13 @@ export function WeddingExperience({ children }: { children: ReactNode }) {
 
   useEffect(warmPhotosAfterLoad, []);
 
+  // <dialog> is missing before iOS 15.4 and Firefox 98.
+  useEffect(() => {
+    const element = dialog.current;
+    if (!element || typeof element.showModal === 'function') return;
+    import('dialog-polyfill').then(({ default: polyfill }) => polyfill.registerDialog(element)).catch(() => {});
+  }, []);
+
   // Once the doors have opened, glide down the invitation on its own; any touch, wheel or key hands control back.
   useEffect(() => {
     if (!opened || !window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
@@ -107,7 +115,9 @@ export function WeddingExperience({ children }: { children: ReactNode }) {
     const step = (now: number) => {
       if (last) {
         position += (now - last) / 1000 * PIXELS_PER_SECOND;
-        window.scrollTo({ top: position, behavior: 'instant' });
+        // Older browsers only take coordinates; they also have no smooth scrolling to bypass.
+        if ('scrollBehavior' in document.documentElement.style) window.scrollTo({ top: position, behavior: 'instant' });
+        else window.scrollTo(0, position);
       }
       last = now;
       const bottom = document.documentElement.scrollHeight - window.innerHeight;
@@ -236,7 +246,7 @@ export function WeddingExperience({ children }: { children: ReactNode }) {
       setResponses(stored);
     }
     setPanel(next);
-    dialog.current?.showModal();
+    dialog.current?.showModal?.();
   }
 
   async function saveWish(event: FormEvent<HTMLFormElement>) {
@@ -297,10 +307,10 @@ export function WeddingExperience({ children }: { children: ReactNode }) {
         <div className="opening-light" aria-hidden="true" />
         <div className="opening-curtains" aria-hidden="true">
           <div className="curtain curtain-left">
-            <img className="curtain-art" src="/assets/curtain-door-left.webp" decoding="async" fetchPriority="high" alt="" />
+            <WebpImage className="curtain-art" src="/assets/curtain-door-left.webp" decoding="async" fetchPriority="high" alt="" />
           </div>
           <div className="curtain curtain-right">
-            <img className="curtain-art" src="/assets/curtain-door.webp" decoding="async" fetchPriority="high" alt="" />
+            <WebpImage className="curtain-art" src="/assets/curtain-door.webp" decoding="async" fetchPriority="high" alt="" />
           </div>
         </div>
         <button
@@ -312,7 +322,7 @@ export function WeddingExperience({ children }: { children: ReactNode }) {
             void playMusic();
           }}
         >
-          <img className="opening-seal" src="/assets/opening-seal.webp" decoding="async" alt="" />
+          <WebpImage className="opening-seal" src="/assets/opening-seal.webp" decoding="async" alt="" />
           <span className="opening-label">Mở thiệp <span aria-hidden="true">›</span></span>
         </button>
       </div>
@@ -396,7 +406,7 @@ export function WeddingExperience({ children }: { children: ReactNode }) {
         open={albumIndex !== null}
         index={albumIndex ?? 0}
         close={() => setAlbumIndex(null)}
-        slides={albumSlides}
+        slides={albumIndex !== null && document.documentElement.classList.contains('no-webp') ? legacyAlbumSlides : albumSlides}
         plugins={[Zoom]}
         labels={{ Close: 'Đóng ảnh', Previous: 'Ảnh trước', Next: 'Ảnh tiếp theo', 'Zoom in': 'Phóng to', 'Zoom out': 'Thu nhỏ' }}
         controller={{ aria: true, closeOnBackdropClick: true }}

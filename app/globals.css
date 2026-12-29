@@ -1,22 +1,27 @@
 @import "tailwindcss";
 
-@font-face {
-  font-family: Wedding Serif;
-  src: url('/assets/lora-regular-20250703082157-0hsrw-20260406024653-gpw1p-20260507060321-vriew.ttf') format('truetype');
-  font-display: swap;
+@theme inline {
+  --font-sans: var(--wedding-sans), system-ui, sans-serif;
+  --font-serif: var(--wedding-serif), Georgia, serif;
 }
 
-@font-face {
-  font-family: Wedding Script;
-  src: url('/assets/dfvn-ed-drayton-20251220110920--qeyy.otf') format('opentype');
-  font-display: swap;
+:root {
+  --lily-corner: url('/assets/wedding-lily-corner.webp');
+  --paper-grain: url('/assets/wedding-paper-grain.webp');
 }
+/* Set by lib/legacy-browser.ts, e.g. on iOS 13 and older. */
+.no-webp {
+  --lily-corner: url('/assets/wedding-lily-corner.png');
+  --paper-grain: url('/assets/wedding-paper-grain.jpg');
+}
+
+picture { display: contents; }
 
 body {
   margin: 0;
   background: #edf0e7;
   color: #293324;
-  font-family: system-ui, sans-serif;
+  font-family: var(--wedding-sans), system-ui, sans-serif;
 }
 button, a, input, textarea { touch-action: manipulation; }
 input[type='radio'] { accent-color: #3d5735; }
@@ -28,7 +33,7 @@ input[type='radio'] { accent-color: #3d5735; }
   }
   .section-pad { @apply px-5 py-10 sm:px-10; }
   .eyebrow { @apply text-xs font-bold uppercase tracking-[0.23em] text-[#3d5735]; }
-  .script { font-family: Wedding Script, 'Times New Roman', serif; }
+  .script { font-family: var(--wedding-script), 'Times New Roman', serif; }
   .seal { @apply border border-[#b1c39e] bg-[#eaf0e3] text-[#3d5735] ring-1 ring-[#c0cdb5] ring-offset-4 ring-offset-[#fafaf4]; }
   .photo-frame { @apply rounded-[1.1rem] border border-[#a8b89c] bg-[#fcfdf8] p-1.5 shadow-md; }
   .photo-frame > div { @apply rounded-xl; }
@@ -48,9 +53,13 @@ body {
 }
 
 .invitation {
-  --cover-height: clamp(34rem, 92svh, 53rem);
+  --cover-height: 92vh;
   border-inline: 0;
   outline: 1px solid #82987555;
+}
+
+@supports (height: clamp(1rem, 1svh, 2rem)) {
+  .invitation { --cover-height: clamp(34rem, 92svh, 53rem); }
 }
 
 .wedding-cover {
@@ -74,7 +83,7 @@ body {
 
 .wedding-cover::before, .wedding-calendar::after, .photo-frame::after {
   position: absolute;
-  background: url('/assets/wedding-lily-corner.webp') top right / contain no-repeat;
+  background: var(--lily-corner) top right / contain no-repeat;
   pointer-events: none;
   content: '';
 }
@@ -116,12 +125,12 @@ body {
 }
 
 .calendar-eyebrow {
-  font-family: Wedding Serif, Georgia, serif;
+  font-family: var(--wedding-serif), Georgia, serif;
   font-size: clamp(1.5rem, 5.6vw, 2rem);
   letter-spacing: .16em;
 }
 .wedding-calendar table {
-  font-family: Wedding Serif, Georgia, serif;
+  font-family: var(--wedding-serif), Georgia, serif;
   font-variant-numeric: lining-nums tabular-nums;
 }
 .wedding-calendar th { font-size: .9em; font-weight: 500; letter-spacing: .08em; color: #f1f3d8; }
@@ -140,7 +149,7 @@ body {
   position: absolute;
   z-index: -1;
   color: #fcfdf6;
-  font: 2.75rem/1 system-ui, sans-serif;
+  font: 2.75rem/1 var(--wedding-sans), system-ui, sans-serif;
 }
 
 .couple-portraits {
@@ -172,7 +181,7 @@ body {
 }
 .couple-portrait figcaption span { font-size: clamp(2.25rem, 8vw, 3.35rem); line-height: 1.1; }
 .couple-portrait figcaption strong {
-  font: 500 clamp(1.55rem, 6vw, 2.25rem)/1.15 Georgia, serif;
+  font: 500 clamp(1.55rem, 6vw, 2.25rem)/1.15 var(--wedding-serif), Georgia, serif;
   letter-spacing: .05em;
   text-transform: uppercase;
 }
@@ -226,7 +235,7 @@ body {
 .cover-date {
   display: block;
   color: #fffaf0;
-  font-family: Wedding Serif, Georgia, serif;
+  font-family: var(--wedding-serif), Georgia, serif;
   font-size: clamp(1.15rem, 4.8vw, 1.4rem);
   letter-spacing: .14em;
   font-variant-numeric: lining-nums;
@@ -374,7 +383,7 @@ body {
   aspect-ratio: 1.5;
 }
 .invitation-paper, .couple-portraits, .rsvp-section, .wedding-gift-invitation, .album-section {
-  background: #f8f9f3 url('/assets/wedding-paper-grain.webp') repeat;
+  background: #f8f9f3 var(--paper-grain) repeat;
   background-size: 27rem 27rem;
 }
 
@@ -394,7 +403,7 @@ body {
 }
 .invitation-family-column h2 {
   margin-bottom: .4rem;
-  font: 700 clamp(1.15rem, 4.6vw, 1.5rem)/1.2 Georgia, serif;
+  font: 700 clamp(1.15rem, 4.6vw, 1.5rem)/1.2 var(--wedding-serif), Georgia, serif;
 }
 .invitation-family-column p {
   font-size: clamp(.82rem, 3.55vw, 1.05rem);
@@ -427,7 +436,7 @@ body {
   z-index: -1;
   width: min(32%, 8.5rem);
   aspect-ratio: 1.5;
-  background: url('/assets/wedding-lily-corner.webp') top right / contain no-repeat;
+  background: var(--lily-corner) top right / contain no-repeat;
   opacity: .72;
   pointer-events: none;
   content: '';
@@ -436,7 +445,7 @@ body {
 .event-heading::after { inset: auto auto 0 0; transform: rotate(180deg); opacity: .5; }
 
 .event-title {
-  font: 600 clamp(1.65rem, 6vw, 2rem)/1.25 Georgia, serif;
+  font: 600 clamp(1.65rem, 6vw, 2rem)/1.25 var(--wedding-serif), Georgia, serif;
 }
 
 .event-time {
@@ -444,7 +453,7 @@ body {
   justify-items: center;
   gap: .45rem;
   margin-top: .45rem;
-  font: 500 1rem/1.4 system-ui, sans-serif;
+  font: 500 1rem/1.4 var(--wedding-sans), system-ui, sans-serif;
 }
 
 .event-time strong {
@@ -474,7 +483,7 @@ body {
 .event-venue + .event-venue { border-top: 1px solid #becab466; }
 .event-venue > p:first-child {
   color: #334b2d;
-  font: 700 1.2rem/1.3 Georgia, serif;
+  font: 700 1.2rem/1.3 var(--wedding-serif), Georgia, serif;
 }
 .event-map { margin-top: .55rem; border-color: #a9bc9b; background: #edf2e6; }
 
@@ -549,7 +558,7 @@ body {
   inset: auto auto -.35rem -.9rem;
   width: 50%;
   aspect-ratio: 1.5;
-  background: url('/assets/wedding-lily-corner.webp') top right / contain no-repeat;
+  background: var(--lily-corner) top right / contain no-repeat;
   transform: rotate(180deg);
   pointer-events: none;
   content: '';
@@ -559,7 +568,7 @@ body {
   min-height: 3.25rem;
   gap: .65rem;
   padding-inline: 1.5rem;
-  font: 600 1.125rem/1.2 Georgia, serif;
+  font: 600 1.125rem/1.2 var(--wedding-serif), Georgia, serif;
 }
 .wedding-gift-cta span { filter: grayscale(1) brightness(0) invert(1); }
 
@@ -578,7 +587,7 @@ body {
   inset: 0 0 auto auto;
   width: min(46%, 12rem);
   aspect-ratio: 1.5;
-  background: url('/assets/wedding-lily-corner.webp') top right / contain no-repeat;
+  background: var(--lily-corner) top right / contain no-repeat;
   opacity: .56;
   pointer-events: none;
   content: '';
@@ -600,7 +609,7 @@ body {
   margin-top: .2rem;
   padding-top: .95rem;
   border-top: 1px solid #d9e6bf50;
-  font-family: Georgia, serif;
+  font-family: var(--wedding-serif), Georgia, serif;
   font-style: italic;
 }
 .wedding-thanks-signature strong { font-size: 1.25rem; font-style: normal; }
@@ -616,7 +625,7 @@ body {
 
 .quick-actions {
   display: flex;
-  align-items: end;
+  align-items: flex-end;
   justify-content: space-between;
   gap: .65rem;
 }
@@ -760,7 +769,7 @@ body {
 }
 
 .countdown-section {
-  background: #f7f8f0 url('/assets/wedding-paper-grain.webp') repeat;
+  background: #f7f8f0 var(--paper-grain) repeat;
   background-size: 27rem;
 }
 
@@ -784,7 +793,7 @@ body {
   inset: 0 0 auto auto;
   width: min(30%, 7rem);
   aspect-ratio: 1.5;
-  background: url('/assets/wedding-lily-corner.webp') top right / contain no-repeat;
+  background: var(--lily-corner) top right / contain no-repeat;
   opacity: .55;
   pointer-events: none;
   content: '';
@@ -794,7 +803,7 @@ body {
 .countdown-ceremony {
   margin-top: .65rem;
   color: #52634b;
-  font: 400 .925rem/1.5 Wedding Serif, Georgia, serif;
+  font: 400 .925rem/1.5 var(--wedding-serif), Georgia, serif;
 }
 .countdown-grid {
   display: grid;
@@ -818,7 +827,7 @@ body {
   text-transform: uppercase;
 }
 .countdown-grid dd {
-  font: 400 clamp(1.55rem, 5.5vw, 2.1rem)/1.18 Wedding Serif, Georgia, serif;
+  font: 400 clamp(1.55rem, 5.5vw, 2.1rem)/1.18 var(--wedding-serif), Georgia, serif;
   font-variant-numeric: lining-nums tabular-nums;
 }
 .countdown-grid dd span { display: inline-block; }
@@ -1122,7 +1131,10 @@ html:has(.wedding-dialog[open]) { overflow: hidden; }
   [data-invitation-open='true'] .cover-sparkles span {
     animation: cover-sparkle 2.3s ease-in-out var(--sparkle-delay) 3 both;
   }
-  [data-invitation-open='true'] .cover-details :is(.eyebrow, .cover-names span, time, .cover-link) {
+  [data-invitation-open='true'] .cover-details .eyebrow,
+  [data-invitation-open='true'] .cover-details .cover-names span,
+  [data-invitation-open='true'] .cover-details time,
+  [data-invitation-open='true'] .cover-details .cover-link {
     animation: cover-text-in 680ms cubic-bezier(.2, .65, .3, 1) var(--cover-delay, 0ms) both;
   }
   .cover-details .eyebrow { --cover-y: -18px; --cover-delay: 360ms; }
@@ -1338,4 +1350,52 @@ html:has(.wedding-dialog[open]) { overflow: hidden; }
     opacity: 0;
     transform: translate3d(calc(-50% + var(--burst-x)), calc(-50% + var(--burst-y)), 0) scale(.82) rotate(var(--burst-spin));
   }
+}
+
+/* ---- Older browsers ---- */
+
+/* <dialog> before iOS 15.4: unknown elements are always visible, and dialog-polyfill draws its own backdrop. */
+.wedding-dialog:not([open]) { display: none; }
+.wedding-dialog[open] { display: block; }
+.wedding-dialog + .backdrop { position: fixed; inset: 0; background: #1b2e20b3; }
+._dialog_overlay { position: fixed; inset: 0; }
+
+/* aspect-ratio before iOS 15 / Chrome 88. Percentage padding is relative to the parent's width, so each value
+   is the element's width divided by its ratio. */
+@supports not (aspect-ratio: 1) {
+  .aspect-square::before, .gift-qr-crop::before { display: block; padding-top: 100%; content: ''; }
+  .aspect-\[3\/4\]::before { display: block; padding-top: 133.33%; content: ''; }
+  .aspect-\[2\/3\]::before { display: block; padding-top: 150%; content: ''; }
+  .couple-portrait { height: min(112vw, 36rem); }
+  .wedding-cover::before { padding-top: min(30.67%, 10rem); }
+  .wedding-calendar::after { padding-top: min(48.67%, 14.67rem); }
+  .photo-frame::after { padding-top: min(28%, 6.67rem); }
+  .event-heading::before, .event-heading::after { padding-top: min(21.33%, 5.67rem); }
+  .wedding-gift-portrait::after { padding-top: 33.33%; }
+  .wedding-footer::before { padding-top: min(30.67%, 8rem); }
+  .countdown::before { padding-top: min(20%, 4.67rem); }
+  .calendar-wedding-day { height: 2.5rem; }
+  .wedding-dialog-seal { height: 2.25rem; }
+  .gift-divider span { height: .38rem; }
+  .gift-qr-frame::before, .gift-qr-frame::after { height: 1rem; }
+}
+
+/* `gap` in flex rows before iOS 14.5 / Chrome 84; the class is set by lib/legacy-browser.ts. */
+.no-flex-gap .cover-details .eyebrow::before { margin-right: .85rem; }
+.no-flex-gap .cover-details .eyebrow::after { margin-left: .85rem; }
+.no-flex-gap .cover-link span { margin-left: .5rem; }
+.no-flex-gap .opening-label span { margin-left: .65rem; }
+.no-flex-gap .quick-wish-actions > * + * { margin-left: .45rem; }
+.no-flex-gap .quick-action-label span { margin-right: .45rem; }
+.no-flex-gap .rsvp-choices label input { margin-right: .6rem; }
+.no-flex-gap .wedding-gift-cta span { margin-right: .65rem; }
+.no-flex-gap .countdown-grid dt { margin-top: .2rem; }
+.no-flex-gap .gift-divider span { margin: 0 .6rem; }
+.no-flex-gap .gift-actions > * { margin: .325rem; }
+/* The same browsers ignore `display: grid` on buttons. */
+.no-flex-gap .opening-seal { margin: 0 auto 1rem; }
+.no-flex-gap .quick-wish-toggle, .no-flex-gap .quick-gift, .no-flex-gap .wedding-dialog-close button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
